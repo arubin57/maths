@@ -21,7 +21,7 @@ function makeTask(type=rand(0,3),forceFour=false){
    const target=four?pick([20,30,40,50,60]):Math.random()<.22?pick([100,200,300]):pick([20,30,40,50,60,70,80,90]);
    [a,c]=pair(target);if(Math.random()<.5)[a,c]=[c,a];if(a<=0||c<=0||round(a)||round(c)||a===c)continue;
    if(four){[b,d]=pair(pick([20,30,40,50,60]));if(Math.random()<.5)[b,d]=[d,b];nums=[a,b,c,d];if(b<=0||d<=0||round(b)||round(d)||!distinct(nums)||[a+b,a+d,b+c,c+d].some(round))continue;original=pick([`${a}+${b}+${c}+${d}`,`(${a}+${b})+(${c}+${d})`,`${a}+(${b}+${c})+${d}`]);}
-   else{b=small();nums=[a,b,c];if(!distinct(nums)||round(b)||round(a+b)||round(b+c))continue;original=pick([`${a}+${b}+${c}`,`(${a}+${b})+${c}`,`${a}+(${b}+${c})`]);}
+   else{b=small();nums=[a,b,c];if((target<100&&target+b>=100)||!distinct(nums)||round(b)||round(a+b)||round(b+c))continue;original=pick([`${a}+${b}+${c}`,`(${a}+${b})+${c}`,`${a}+(${b}+${c})`]);}
    answer=nums.reduce((x,y)=>x+y,0);return {type,nums,original,answer};
   }
   if(type===1){const large=Math.random()<.30;const target=large?pick([100,100,200,300]):pick([20,30,40,50,60,70,80]);
